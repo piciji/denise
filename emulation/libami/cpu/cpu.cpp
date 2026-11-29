@@ -244,8 +244,15 @@ auto Cpu::serialize(Emulator::Serializer& s) -> void {
     Engine _engine = engine;
     s.integer( reinterpret_cast<uint8_t&>(_engine) );
 
-    if (!s.memUsage() && (s.mode() == Emulator::Serializer::Mode::Load ))
+    if (!s.memUsage() && (s.mode() == Emulator::Serializer::Mode::Load )) {
+        watchPoints.flagWhenNeeded();
+        watchPointsWrite.flagWhenNeeded();
+        breakPoints.flagWhenNeeded();
+        exceptionPoints.flagWhenNeeded();
+        historyHandler.flagWhenNeeded();
+
         setEngine(_engine);
+    }
 
     if (engine == Engine::M68020) {
         s.integer(cacr);

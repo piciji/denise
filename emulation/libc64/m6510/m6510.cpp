@@ -451,6 +451,14 @@ auto M6510::serialize(Emulator::Serializer& s) -> void {
 	s.integer( bit7charge );
     s.integer( oddCycle );
     s.integer( reg2mhz );
+
+    if (!s.memUsage() && (s.mode() == Emulator::Serializer::Mode::Load )) {
+        watchPoints.flagWhenNeeded();
+        watchPointsWrite.flagWhenNeeded();
+        breakPoints.flagWhenNeeded();
+        exceptionPoints.flagWhenNeeded();
+        historyHandler.flagWhenNeeded();
+    }
 }
     
 auto M6510::setClock(bool state, bool aggressive) -> void {    
