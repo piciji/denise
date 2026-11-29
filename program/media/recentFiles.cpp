@@ -135,6 +135,8 @@ auto RecentFiles::getStorage(Emulator::Interface::MediaGroup* group, bool altern
 
         if (!fileIdent.path.empty()) {
             fileIdent.file = settings->get<std::string>(getIdentFile(group, alternate, i), GUIKIT::String::getFileName(fileIdent.path) );
+            if (fileIdent.file.empty())
+                fileIdent.file = GUIKIT::String::getFileName(fileIdent.path);
             fileIdent.id = settings->get<unsigned>(getIdentId(group, alternate, i), 0);
             s->files.push_back(fileIdent);
         }
