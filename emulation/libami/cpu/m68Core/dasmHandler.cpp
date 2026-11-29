@@ -26,7 +26,7 @@ auto DasmHandler::mnemonic(uint8_t inst) -> const char* {
         // 68020
         "mullu", "mulls", "divul", "divsl",
         "bfchg", "bfset", "bfclr", "bftst", "bfexts", "bfextu", "bfffo", "bfins",
-        "chk2", "cmp2", "bkpt", "cas", "cas2", "extb", "pack", "unpk",
+        "chk2", "cmp2", "bkpt", "cas", "cas2", "extb", "pack", "unpk", "rtd",
         "trapt", "trapf", "traphi", "trapls", "trapcc", "trapcs", "trapne", "trapeq",
         "trapvc", "trapvs", "trappl", "trapmi", "trapge", "traplt", "trapgt", "traple",
         "movec", "moves", "move ccr",

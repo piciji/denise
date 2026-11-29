@@ -724,7 +724,7 @@ auto M68Core::setCacr(uint32_t value) -> void {
     }
 
     cacr = value & 3;
-    // fprintf( stdout, "cache: %i\n", cacr & 1 );
+    // fprintf( stdout, "cache: %i\n", value );
 }
 
 }
