@@ -659,7 +659,7 @@ auto View::updateRecentList(Emulator::Interface* emulator) -> void {
             item->onActivate = [this, item]() {
                 emuThread->lock();
                 autoloader->init({ GUIKIT::File::resolveRelativePath(item->filePath()) }, Autoloader::Mode::DragnDrop);
-                autoloader->setArchiveId( (int)item->state.fileId );
+                autoloader->setArchiveId( (int)item->fileId() );
                 autoloader->loadFiles();
                 emuThread->unlock();
             };
@@ -686,6 +686,18 @@ auto View::updateRecentList(Emulator::Interface* emulator) -> void {
         recentSoftware->setEnabled(!recentSoftware->childs.empty());
 }
 
+auto View::getActiveConnectorMenu(unsigned port) -> GUIKIT::Menu* {
+    for(auto& iM : inputMenus) {
+        if (iM.emulator == activeEmulator) {
+           for (auto cM : iM.connectorMenus) {
+               if (cM->fileId() == port)
+                   return cM;
+           }
+        }
+    }
+    return nullptr;
+}
+
 auto View::setConnectors() -> void {
     std::vector<GUIKIT::MenuRadioItem*> connectorItems;
     GUIKIT::Menu* connectorMenu;
@@ -697,6 +709,8 @@ auto View::setConnectors() -> void {
     for(auto& iM : inputMenus) {
 
         iM.inputDevices.clear();
+        iM.connectorMenus.clear();
+
         bool useCore = globalSettings->get<bool>("core_" + iM.emulator->ident, true);
         if (!useCore)
             continue;
@@ -715,6 +729,7 @@ auto View::setConnectors() -> void {
             connectorMenu = new GUIKIT::Menu;
             connectorMenu->setText(emulator->ident + " " + trans->get( connector.name ) );
             connectorMenu->setIcon(plugImage);
+            connectorMenu->setFileIdent( "port", connector.id );
             connectorMenu->setVisible();
 
             auto selectedDevice = emulator->getConnectedDevice(&connector);
@@ -739,6 +754,8 @@ auto View::setConnectors() -> void {
                     if (emuView && emuView->inputLayout)
                         emuView->inputLayout->updateConnectorButtons();
                     view->setCursor(emulator);
+                    if (statusHandler)
+                        statusHandler->updateControlPortImage();
                     emuThread->unlock();
                 };
 
@@ -755,6 +772,7 @@ auto View::setConnectors() -> void {
                 checkItem->setChecked();
 
             controlMenu.append(*connectorMenu);
+            iM.connectorMenus.push_back( connectorMenu );
         }
         
         inputItem = new GUIKIT::MenuItem;
@@ -821,6 +839,8 @@ auto View::setConnectors() -> void {
         inputItem->setIcon(toolsImage);
         controlMenu.append(*inputItem);
     }
+    if (statusHandler)
+        statusHandler->updateControlPorts();
 }
 
 auto View::updateShader(Emulator::Interface* emulator) -> void {
@@ -1036,6 +1056,13 @@ auto View::loadImages() -> void {
     ledRedRoundImage.loadPng((uint8_t*) Icons::ledRedRound, sizeof (Icons::ledRedRound));
     ledOffRoundImage.loadPng((uint8_t*)Icons::ledOffRound, sizeof(Icons::ledOffRound));
     recordAudioImage.loadPng((uint8_t*)Icons::recordAudio, sizeof(Icons::recordAudio));
+
+    controllerImage.loadPng((uint8_t*)Icons::controller, sizeof(Icons::controller));
+    mouseImage.loadPng((uint8_t*)Icons::mouse, sizeof(Icons::mouse));
+    unconnectedImage.loadPng((uint8_t*)Icons::unconnected, sizeof(Icons::unconnected));
+    lightgunImage.loadPng((uint8_t*)Icons::lightgun, sizeof(Icons::lightgun));
+    lightpenImage.loadPng((uint8_t*)Icons::lightpen, sizeof(Icons::lightpen));
+    paddleImage.loadPng((uint8_t*)Icons::paddle, sizeof(Icons::paddle));
 }
 
 auto View::buildMenu() -> void {
@@ -1733,6 +1760,13 @@ auto View::buildMenu() -> void {
     if ( globalSettings->get<bool>("volume_control", true) ) volumeItem.setChecked();
     statusTextMenu.append(volumeItem);
 
+    portsItem.onToggle = [&]() {
+        globalSettings->set<bool>("ports_control", portsItem.checked() );
+        statusHandler->updateControlPorts( portsItem.checked() );
+    };
+    if ( globalSettings->get<bool>("ports_control", true) ) portsItem.setChecked();
+    statusTextMenu.append(portsItem);
+
     statusTextMenu.setIcon(infoImage);
     optionsMenu.append(statusTextMenu);
 
@@ -2408,6 +2442,7 @@ auto View::translate() -> void {
     muteItem.setText( trans->get("mute_audio"));
     fpsItem.setText( trans->get("show_fps"));
     volumeItem.setText( trans->get("show volume"));
+    portsItem.setText( trans->get("show ports"));
     
     saveItem.setText( trans->get("save_preferences"));
     exit.setText(trans->get("Exit"));

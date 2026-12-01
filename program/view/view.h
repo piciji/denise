@@ -112,6 +112,7 @@ struct View : GUIKIT::Window {
 
     auto build() -> void;
     auto setConnectors() -> void;
+    auto getActiveConnectorMenu(unsigned port) -> GUIKIT::Menu*;
     auto checkInputDevice( Emulator::Interface* emulator, Emulator::Interface::Connector* connector, Emulator::Interface::Device* device ) -> void;
     auto updateDeviceSelection( Emulator::Interface* emulator ) -> void;
 	auto removeMenuTree( GUIKIT::Menu* menu = nullptr ) -> void;
@@ -161,7 +162,8 @@ struct View : GUIKIT::Window {
     
     struct InputMenu {
         Emulator::Interface* emulator;
-        
+
+        std::vector<GUIKIT::Menu*> connectorMenus;
         std::vector<InputDevice> inputDevices;
     };
 
@@ -198,6 +200,7 @@ struct View : GUIKIT::Window {
         GUIKIT::Menu statusTextMenu;
             GUIKIT::MenuCheckItem fpsItem;
 			GUIKIT::MenuCheckItem volumeItem;
+            GUIKIT::MenuCheckItem portsItem;
 
         GUIKIT::MenuItem saveItem;	
 
@@ -322,6 +325,12 @@ struct View : GUIKIT::Window {
     GUIKIT::Image recordAudioImage;
 
     GUIKIT::Image debugImage;
+    GUIKIT::Image mouseImage;
+    GUIKIT::Image controllerImage;
+    GUIKIT::Image unconnectedImage;
+    GUIKIT::Image lightgunImage;
+    GUIKIT::Image lightpenImage;
+    GUIKIT::Image paddleImage;
 
     struct FpsWindow : GUIKIT::Window {
 

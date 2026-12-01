@@ -396,6 +396,7 @@ auto Program::power( Emulator::Interface* emulator, bool regular ) -> void {
 		    updateBFI();
             activeVideoManager->rebuildShader = true;
             statusHandler->updateDiskDriveSpace();
+		    statusHandler->updateControlPorts();
             setVideoDimension(activeEmulator);
 		    updateOnScreenText();
 		    initFastForward();

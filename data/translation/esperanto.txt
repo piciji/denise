@@ -945,3 +945,4 @@ add shader favourite = add currently loaded shader to the favorites list
 delete shader favourite = remove selected shader from the favorites list
 error native archive disk = This archive does not fit on a DD or HD disk.
 error native archive harddisk = This archive generates more than %percent% % of metadata.
+show ports = show Control Ports
