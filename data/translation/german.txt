@@ -946,3 +946,4 @@ delete shader favourite = ausgewählten Shader aus der Favoritenliste entfernen
 error native archive disk = Dieses Archiv passt nicht auf eine DD oder HD Disk.
 error native archive harddisk = Dieses Archiv generiert mehr als %percent% % Meta Daten.
 show ports = Steuergeräte anzeigen
+emu configuration = %emu% Konfiguration ...

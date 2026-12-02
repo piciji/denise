@@ -830,7 +830,7 @@ auto View::setConnectors() -> void {
         controlMenu.append(*inputItem);
 
         inputItem = new GUIKIT::MenuItem;
-        inputItem->setText(emulator->ident + " " + trans->get("config") + "..." );
+        inputItem->setText(trans->get("emu configuration", {{"%emu%", emulator->ident}}) );
 
         inputItem->onActivate = [emulator]() {
             auto emuView = EmuConfigView::TabWindow::getView( emulator, true );
