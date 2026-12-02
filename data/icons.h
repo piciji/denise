@@ -43,7 +43,7 @@ extern uint8_t shutdown[789];
 
 extern uint8_t keyboard[461];
 
-extern uint8_t mouse[384];
+extern uint8_t mouse[462];
 
 extern uint8_t controller[462];
 
@@ -85,9 +85,9 @@ extern uint8_t rewind[373];
 
 extern uint8_t rewindHi[366];
 
-extern uint8_t lightgun[512];
+extern uint8_t lightgun[282];
 
-extern uint8_t lightpen[434];
+extern uint8_t lightpen[280];
 
 extern uint8_t settings[720];
 
@@ -209,5 +209,9 @@ extern uint8_t star[304];
 extern uint8_t close[377];
 
 extern uint8_t append[597];
+
+extern uint8_t unconnected[291];
+
+extern uint8_t paddle[341];
 
 }

@@ -139,6 +139,9 @@ InputLayout::InputLayout(TabWindow* tabWindow) : autofireControl(tabWindow->emul
             auto manager = InputManager::getManager( this->emulator );
             manager->updateMappingsInUse();
 
+            if (statusHandler)
+                statusHandler->updateControlPortImage();
+
             emuThread->unlock();
             _settings->set<unsigned>( _underscore(connectorPtr->name), device->id);
 

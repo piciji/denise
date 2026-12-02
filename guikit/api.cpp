@@ -614,6 +614,23 @@ auto StatusBar::updateImage( unsigned id, Image* image ) -> bool {
     return false;
 }
 
+auto StatusBar::updatePopup( unsigned id, Menu* popupMenu ) -> bool {
+    for (auto& part : state.parts) {
+        if (part.id == id) {
+            if (!part.visible) {
+                part.popupMenu = popupMenu;
+                part.visible = true;
+                state.updatePending = true;
+
+            } else if (part.popupMenu != popupMenu) {
+                part.popupMenu = popupMenu;
+            }
+            return true;
+        }
+    }
+    return false;
+}
+
 auto StatusBar::updateSlider( unsigned id, unsigned position ) -> bool {
     for (auto& part : state.parts) {
         if (part.id == id) {

@@ -387,6 +387,7 @@ struct StatusBar : Base {
     auto updateVisible( unsigned id, bool visible ) -> bool;
 	auto updateTooltip( unsigned id, std::string tooltip ) -> bool;
 	auto updateSeparator( unsigned id, bool append ) -> bool;
+    auto updatePopup( unsigned id, Menu* popupMenu = nullptr ) -> bool;
     
     auto setFont(const std::string& font) -> void;
     auto setText(const std::string& text) -> void; // simple single part usage
@@ -1208,6 +1209,7 @@ struct MenuBase : Base {
     auto visible() const -> bool { return state.visible; }
     auto text() const -> std::string { return state.text; }
     auto filePath() const -> std::string { return state.filePath; }
+    auto fileId() const -> unsigned { return state.fileId; }
     auto icon() const -> Image* { return state.icon; }
     auto setEnabled(bool enabled = true) -> void;
     auto setVisible(bool visible = true) -> void;

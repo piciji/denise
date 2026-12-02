@@ -37,7 +37,12 @@ struct FpsCounter {
 };
 
 struct StatusHandler {
-    
+    constexpr static unsigned IdPort1 = 31;
+    constexpr static unsigned IdPort2 = 33;
+
+    constexpr static unsigned IdPort1Con = 32;
+    constexpr static unsigned IdPort2Con = 34;
+
     auto messageUpdate() const -> bool { return control & 1; }
     auto deviceUpdate() const -> bool { return control & 2; }
     auto ledUpdate() const -> bool { return control & 4; }
@@ -76,6 +81,9 @@ struct StatusHandler {
     auto setVolumeSlider(unsigned value) -> void;
     auto setVolumeSlider(Emulator::Interface* emulator) -> void;
     auto updateOnScreenFPS() -> void;
+    auto updateControlPorts(bool state) -> void;
+    auto updateControlPorts() -> void;
+    auto updateControlPortImage() -> void;
     auto setExpansionClick() -> void;
     auto updateLEDState(Emulator::Interface::LedId ledId, uint8_t state) -> void;
     auto enableLEDs() -> void;
@@ -95,6 +103,7 @@ struct StatusHandler {
     bool showFPS = false;
     bool showFPSScreen = false;
     bool showVolume = false;
+    bool showPorts = false;
     bool showOnlyUrgentMessages = false;
 
     struct {

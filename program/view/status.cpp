@@ -77,6 +77,7 @@ auto StatusHandler::clear() -> void {
     statusBar->hideContent();
     statusBar->updateText(15, "");
     statusBar->updateVisible(18, showVolume);
+    updateControlPorts();
     statusBar->update();
     message.clear();
     clearUpdates();
@@ -214,6 +215,53 @@ auto StatusHandler::updateVolume( bool state ) -> void {
     updateVisible(18, showVolume = state);
     updateStatusBar();
     emuThread->unlock();
+}
+
+auto StatusHandler::updateControlPorts(bool state) -> void {
+    emuThread->lock();
+    showPorts = state;
+    updateControlPorts();
+    statusBar->update();
+    emuThread->unlock();
+}
+
+auto StatusHandler::updateControlPorts() -> void {
+    statusBar->updateVisible( IdPort1, showPorts );
+    statusBar->updateVisible( IdPort2, showPorts );
+    if (!showPorts) {
+        statusBar->updateVisible( IdPort1Con, false );
+        statusBar->updateVisible( IdPort2Con, false );
+    } else {
+        statusBar->updatePopup(IdPort1Con, view->getActiveConnectorMenu( 0 ));
+        statusBar->updatePopup(IdPort2Con, view->getActiveConnectorMenu( 1 ));
+        updateControlPortImage();
+    }
+}
+
+auto StatusHandler::updateControlPortImage() -> void {
+    if (!activeEmulator || !showPorts)
+        return;
+    constexpr static unsigned conIds[] = { IdPort1Con, IdPort2Con };
+
+    for (auto& connector : activeEmulator->connectors) {
+        auto device = activeEmulator->getConnectedDevice( &connector );
+
+        if (device->type == Emulator::Interface::Device::Type::None) {
+            statusBar->updateImage( conIds[connector.id & 1], &(view->unconnectedImage) );
+        } else if (device->type == Emulator::Interface::Device::Type::Mouse) {
+            statusBar->updateImage( conIds[connector.id & 1], &(view->mouseImage) );
+        } else if (device->type == Emulator::Interface::Device::Type::Joypad) {
+            statusBar->updateImage( conIds[connector.id & 1], &(view->controllerImage) );
+        } else if (device->type == Emulator::Interface::Device::Type::LightGun) {
+            statusBar->updateImage( conIds[connector.id & 1], &(view->lightgunImage) );
+        } else if (device->type == Emulator::Interface::Device::Type::LightPen) {
+            statusBar->updateImage( conIds[connector.id & 1], &(view->lightpenImage) );
+        } else if (device->type == Emulator::Interface::Device::Type::Paddles) {
+            statusBar->updateImage( conIds[connector.id & 1], &(view->paddleImage) );
+        } else {
+            statusBar->updateImage( conIds[connector.id & 1], &(view->controllerImage) );
+        }
+    }
 }
 
 auto StatusHandler::updateAudioRecord( bool state ) -> void {
@@ -385,6 +433,7 @@ auto StatusHandler::init(GUIKIT::StatusBar* statusBar) -> void {
     this->statusBar = statusBar;
     showFPS = globalSettings->get<bool>("fps", true);
     showVolume = globalSettings->get<bool>("volume_control", true );
+    showPorts = globalSettings->get<bool>("ports_control", true );
     fpsCounter.decimalPoints = 3;
 
     ledStates.push_back({ Emulator::Interface::LedId::Power, "power_led", false, 0, 0, 0 });
@@ -454,6 +503,12 @@ auto StatusHandler::init(GUIKIT::StatusBar* statusBar) -> void {
         audioManager->setVolume();
         emuThread->unlock();
     } );
+
+    statusBar->append(IdPort1, "1:");
+    statusBar->append(IdPort1Con, &(view->controllerImage));
+    statusBar->append(IdPort2, "2:");
+    statusBar->append(IdPort2Con, &(view->controllerImage));
+
     statusBar->updateSlider(18, 100 / 5);
     statusBar->updateVisible(18, showVolume);
 
