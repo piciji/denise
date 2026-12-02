@@ -1,5 +1,5 @@
 
-[![Build status](https://ci.appveyor.com/api/projects/status/96jroj40a83wfqg2?svg=true)](https://ci.appveyor.com/project/piciji/denise)
+![Build Status](https://github.com/piciji/denise/actions/workflows/build.yml/badge.svg)
 
 ![Denise Logo](https://deniseemu.sourceforge.io/logo.png)
 
