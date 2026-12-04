@@ -819,6 +819,9 @@ auto View::setConnectors() -> void {
 
                 view->checkInputDevice(emulator, connector1, connectedDevice2);
                 view->checkInputDevice(emulator, connector2, connectedDevice1);
+
+                if (statusHandler)
+                    statusHandler->updateControlPortImage();
             }
 
             auto emuView = EmuConfigView::TabWindow::getView(emulator);
