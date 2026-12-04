@@ -299,6 +299,7 @@ jobs:
       - build-macos
       - build-windows
 
+    if: always()
     runs-on: ubuntu-latest
 
     permissions:
