@@ -10,6 +10,16 @@
 
 ## changelog
 
+## 3.0
+* Amiga: added 68020 CPU
+* Amiga: support productivity modes
+* Shader: simplify UI
+* Status bar: show active devices in control ports
+* C64: UCI interface partially implemented for REU
+    * no more annoying REU image changes for Dragon's Lair FMV
+* C64: added option to make luma interferences audible
+* C64: support for Epyx FastLoad CRT was added by aaciii
+
 ## 2.9
 * Shader: [koko-aio](https://github.com/kokoko3k/koko-aio-slang) is the preferred shader in Denise for C64/Amiga
     * Quick access: Presentation -> Shader -> Star Icon 

@@ -24,7 +24,7 @@
 #endif
 #define SETTINGS_FILE "settings.ini"
 #define DEFAULT_TRANS_FILE "english.txt"
-#define VERSION "2.9"
+#define VERSION "3.0"
 #define LICENSE "GPLv3"
 #define AUTHOR "PiCiJi"
 
