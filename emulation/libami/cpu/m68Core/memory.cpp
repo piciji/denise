@@ -1042,8 +1042,6 @@ template <M68Core::Engine E> auto M68Core::fetchDisplacementSkipped(bool longDis
     extWords--;
 
     if (longDis) {
-        SYNC(4);
-
         if (extWords > 2) {
             dis = dis << 16 | irc;
             readExtensionWord<E>();
@@ -1053,7 +1051,6 @@ template <M68Core::Engine E> auto M68Core::fetchDisplacementSkipped(bool longDis
         }
         extWords--;
     } else {
-        SYNC(2);
         dis = sign<Word>(static_cast<uint16_t>(dis));
     }
 
