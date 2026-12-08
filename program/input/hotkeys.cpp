@@ -291,6 +291,8 @@ auto InputManager::fireHotkey(InputMapping* trigger) -> void {
             auto emuView = EmuConfigView::TabWindow::getView(emulator);
             if (emuView && emuView->inputLayout)
                 emuView->inputLayout->updateConnectorButtons();
+		    if (statusHandler)
+		        statusHandler->updateControlPortImage();
 		} break;
         case Hotkey::Id::ToggleWarp:
             emuThread->lock();
