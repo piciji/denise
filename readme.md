@@ -10,7 +10,7 @@
 
 ## changelog
 
-## 3.0
+## 3.0 (not yet released)
 * Amiga: added 68020 CPU
 * Amiga: support productivity modes
 * Shader: simplify UI
