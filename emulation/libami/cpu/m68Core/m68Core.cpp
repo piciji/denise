@@ -73,6 +73,7 @@ auto M68Core::process() -> void {
 
         if (control & IRQ) {
             IRQException();
+            pcEdge = pc - 2;
             if (control & (BreakPoint | SoftStop))
                 controlBreaks();
             return;
@@ -82,10 +83,12 @@ auto M68Core::process() -> void {
             sampleInterrupt(); // if not detected, 4 extra cycles.
             SYNC(4);
 
-            if (!s)
+            if (!s) {
                 // when stop instruction switch to user mode and no trace was active at beginning of instruction
                 // and no IRQ is pending a privilege exception happens.
                 privilegeException();
+                pcEdge = pc - 2;
+            }
             return;
         }
 
@@ -100,6 +103,8 @@ auto M68Core::process() -> void {
         } catch (const std::exception& exc) {
             group0Exception( exc );
         }
+        // don't set pcEdge in prefetch, otherwise a possible watch point in "write" after prefetch highlight next opcode
+        pcEdge = pc - 2;
 
         if (control & (BreakPoint | SoftStop))
             controlBreaks();
@@ -109,6 +114,7 @@ auto M68Core::process() -> void {
         } catch (const std::exception& exc) {
             group0Exception( exc );
         }
+        pcEdge = pc - 2;
     }
 }
 

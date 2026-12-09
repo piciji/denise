@@ -2331,7 +2331,6 @@ template<M68Core::Engine E> auto M68Core::opStop(uint16_t opcode) -> void {
 
     setSR( irc );
     control |= Stop;
-    pcEdge = pc + 2;
 
 
 

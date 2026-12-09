@@ -111,7 +111,6 @@ template<M68Core::Engine E, unsigned Flags> auto M68Core::secondPrefetch() -> vo
 
 template<M68Core::Engine E, unsigned Flags> auto M68Core::prefetch() -> void {
     ird = irc;
-    pcEdge = pc;
     pc += 2;
 
      if (E == Engine::M68020) {
