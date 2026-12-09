@@ -54,6 +54,8 @@ auto RecentFiles::add(Emulator::Interface::MediaGroup* group, bool alternate, co
 
             if (fiCur.path != fileIdent.path || fiCur.id != fileIdent.id) {
                 fiCur.file = settings->get<std::string>(getIdentFile(group, alternate, i), GUIKIT::String::getFileName(fiCur.path ));
+                if (fiCur.file.empty())
+                    fiCur.file = GUIKIT::String::getFileName(fiCur.path);
                 s->files.push_back(fiCur);
             }
         }
