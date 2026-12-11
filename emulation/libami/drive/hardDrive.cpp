@@ -32,9 +32,6 @@ HardDrive::~HardDrive() {
 auto HardDrive::attach(uint8_t* data, uint64_t size) -> bool {
     detach();
 
-    if (!connected)
-        return false;
-
     if (!structure.attach(data, size))
         return false;
 

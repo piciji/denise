@@ -410,8 +410,11 @@ auto MediaLayout::bindSelectorAction(MediaGroupLayout* layout) -> void {
                 emuThread->lock();
                 insertImage( block, file, &items[itemId] );
 
-                if (block->media->group->isDrive())
+                if (block->media->group->isDrive()) {
                     settings->set<int>("swap_pos", -1, false);
+                    if (autoloader->activateDrive( emulator, block->media->group, 1 ))
+                        program->power( emulator, false );
+                }
                 emuThread->unlock();
 
             };
@@ -812,6 +815,8 @@ auto MediaLayout::insertCreatedImage(Emulator::Interface::Media* media) -> bool 
         auto items = filePtr->scanArchive();
         emuThread->lock();
         insertImage(media, filePtr, &items[0]);
+        if (autoloader->activateDrive( emulator, media->group, 1 ))
+            program->power( emulator, false );
         emuThread->unlock();
     }
     return filePtr != nullptr;
@@ -1509,6 +1514,8 @@ auto MediaLayout::drop( std::string filePath, MediaGroupLayout::Block* block ) -
         insertImage( block, file, item );
         if (block->media->group->isDrive()) {
             settings->set<int>("swap_pos", -1, false);
+            if (autoloader->activateDrive( emulator, block->media->group, 1 ))
+                program->power( emulator, false );
         }
         emuThread->unlock();
     };

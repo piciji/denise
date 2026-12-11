@@ -761,7 +761,9 @@ auto Fileloader::insertFile( Emulator::Interface* emulator, Emulator::Interface:
 
             if (flags & DO_AUTOLOAD) {
                 autoload(emulator, media, selection, flags & USE_TRAPS, flags & OVERRIDE_SPEEDER);
-            }
+            } else if (autoloader->activateDrive( emulator, media->group, 1 ))
+                program->power( emulator, false );
+
             emuThread->unlock();
         };
         archiveViewer->allowNativeArchive(dynamic_cast<LIBAMI::Interface*>(emulator) ? media->group : nullptr);

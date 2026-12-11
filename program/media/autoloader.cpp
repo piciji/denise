@@ -158,9 +158,11 @@ auto Autoloader::postProcessing() -> void {
     if (!autoStart) {
 
         if (mediaGroup->isDrive()) {
-            if (slotMode() || (ddControl.mode == Mode::Open))
-                activateDrive( ddControl.emulator, mediaGroup, countImagesFor(mediaGroup) + (slotMode() ? ddControl.selection : 0), activeEmulator == ddControl.emulator );
-
+            if (slotMode() || (ddControl.mode == Mode::Open)) {
+                if (activateDrive( ddControl.emulator, mediaGroup, countImagesFor(mediaGroup) + (slotMode() ? ddControl.selection : 0) )) {
+                    program->power( ddControl.emulator, emuView != nullptr );
+                }
+            }
             if (view) {
                 if (activeEmulator && (ddControl.mode == Mode::OpenWithSlot || ddControl.mode == Mode::DragnDrop) ) {
 
@@ -517,8 +519,10 @@ auto Autoloader::countImagesFor(Emulator::Interface::MediaGroup* mediaGroup) -> 
 	return counter;
 }
 
-auto Autoloader::activateDrive( Emulator::Interface* emulator, Emulator::Interface::MediaGroup* mediaGroup, unsigned requestedCount, bool updateStatus ) -> void {
-	
+auto Autoloader::activateDrive( Emulator::Interface* emulator, Emulator::Interface::MediaGroup* mediaGroup, unsigned requestedCount ) -> bool {
+	if (!mediaGroup->isDrive())
+	    return false;
+
     if (requestedCount > mediaGroup->media.size())
         requestedCount = mediaGroup->media.size();
 
@@ -527,7 +531,7 @@ auto Autoloader::activateDrive( Emulator::Interface* emulator, Emulator::Interfa
     unsigned counter = emulator->getModelValue( modelId );
 
 	if (counter >= requestedCount)
-		return;
+		return false;
 
     auto settings = Program::getSettings( emulator );
 
@@ -536,7 +540,7 @@ auto Autoloader::activateDrive( Emulator::Interface* emulator, Emulator::Interfa
     if (model)
         settings->set<unsigned>(_underscore(model->name), requestedCount);
 
-    emulator->setModelValue( modelId, requestedCount );
+    emulator->setModelValue( modelId, static_cast<int>(requestedCount) );
 
     auto emuView = EmuConfigView::TabWindow::getView( emulator );
 
@@ -545,14 +549,7 @@ auto Autoloader::activateDrive( Emulator::Interface* emulator, Emulator::Interfa
         else if(emuView->mediaLayout) emuView->mediaLayout->updateVisibility( mediaGroup, requestedCount );
     }
 
-    bool halfTrackMode = dynamic_cast<LIBC64::Interface*>(emulator);
-    if (updateStatus && statusHandler) {
-        for (auto& media: mediaGroup->media) {
-            if ((media.id >= counter) && (media.id < requestedCount)) {
-                statusHandler->updateDeviceState(&media, false, halfTrackMode ? 0x8000 : 0, 0, true);
-            }
-        }
-    }
+    return true;
 }
 
 auto Autoloader::checkForSavestate( GUIKIT::File* file, GUIKIT::File::Item* item ) -> bool {
