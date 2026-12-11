@@ -133,7 +133,7 @@ template<M68Core::Engine E, unsigned Flags> auto M68Core::readExtensionWord() ->
 template<unsigned Flags> auto M68Core::cachedPrefetch(uint32_t adr) -> uint16_t {
     fc = SF_PRG;
 
-    if constexpr (Flags & EXC)
+    if constexpr (!!(Flags & EXC))
         fc |= SF_EXC;
 
     if (control & WatchPoint) {
@@ -221,12 +221,12 @@ auto M68Core::peek(uint32_t adr) -> uint16_t {
 template<M68Core::Engine E, uint8_t Size, unsigned Flags> auto M68Core::read(uint32_t adr) -> uint32_t {
     uint32_t result;
 
-    if constexpr (Flags & SFC)
+    if constexpr (!!(Flags & SFC))
         fc = SF_SFC;
     else
         fc = (Flags & PRG) ? SF_PRG : SF_DATA;
 
-    if constexpr (Flags & EXC)
+    if constexpr (!!(Flags & EXC))
         fc |= SF_EXC;
 
     if (control & WatchPoint) {
@@ -358,12 +358,12 @@ template<unsigned Flags> auto M68Core::readLongDS(uint32_t adr) -> uint32_t {
 }
 
 template<M68Core::Engine E, uint8_t Size, unsigned Flags> auto M68Core::write(uint32_t adr, uint32_t data) -> void {
-    if constexpr (Flags & DFC)
+    if constexpr (!!(Flags & DFC))
         fc = SF_DFC;
     else
         fc = (Flags & PRG) ? SF_PRG : SF_DATA;
 
-    if constexpr (Flags & EXC)
+    if constexpr (!!(Flags & EXC))
         fc |= SF_EXC;
 
     if (control & (WatchPointWrite | ModifiedCode) ) {
@@ -729,7 +729,7 @@ template<M68Core::Engine E, uint8_t Mode, uint8_t Size, unsigned Flags> auto M68
                     }
                 }
             }
-            if constexpr(Flags & SkipExtension) {
+            if constexpr (!!(Flags & SkipExtension)) {
                 incPc();
                 if constexpr (E == Engine::M68020)
                     busCycles -= 2;
