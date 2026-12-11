@@ -6,7 +6,9 @@
 
 ## cycle-accurate Amiga and C64 emulator
 
-[Downloads](https://sourceforge.net/projects/deniseemu/files/) - [IssueTracker](https://sourceforge.net/p/deniseemu/tickets) - [Nightlies Windows](https://ci.appveyor.com/project/piciji/denise/history) - [Nightlies Linux | macOS](https://sourceforge.net/projects/deniseemu/files/nightlies/) - [Build info](https://github.com/piciji/denise/blob/master/buildinfo.md)
+[Releases](https://sourceforge.net/projects/deniseemu/files/) - [Nightlies Linux | macOS | Windows](https://sourceforge.net/projects/deniseemu/files/nightlies/) - [alternative Nightlies Windows](https://ci.appveyor.com/project/piciji/denise/history)
+
+[IssueTracker](https://github.com/piciji/denise/issues) - [alternative IssueTracker](https://sourceforge.net/p/deniseemu/tickets) - [Build info](https://github.com/piciji/denise/blob/master/buildinfo.md)
 
 ## changelog
 
