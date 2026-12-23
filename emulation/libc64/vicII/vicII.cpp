@@ -14,6 +14,7 @@ namespace LIBC64 {
 VicIICycle::VicIICycle(System* system) : VicIIBase(system) {
 	greyDotBugDisabled = false;
     debugger.dmaFrame = new uint8_t[VIC_MAX_LINE_LENGTH * 320];
+    std::memset(debugger.dmaFrame, 0, VIC_MAX_LINE_LENGTH * 320);
 }
 
 auto VicIICycle::disableGreyDotBug(bool state) -> void {

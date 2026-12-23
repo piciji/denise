@@ -57,6 +57,7 @@ Agnus::Agnus(System* system, Cpu& cpu, Denise& denise, Paula& paula, Cia<MOS_852
 
     frameBuffer = new uint16_t[LINE_BUFFER_WIDTH * LINE_BUFFER_HEIGHT + LINE_RENDER_OFFSET];
     debugger.dmaFrame = new uint8_t[LINE_BUFFER_WIDTH * LINE_BUFFER_HEIGHT];
+    std::memset(debugger.dmaFrame, 0, LINE_BUFFER_WIDTH * LINE_BUFFER_HEIGHT);
 
     encryptedRom = nullptr;
     overclock.cycles = 0;
