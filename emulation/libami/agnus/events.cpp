@@ -338,6 +338,15 @@ template<bool tooSoon> auto Agnus::processOneCycleEvent(RapidJob& rJob) -> void 
         case BPL_MOD1: bpl1Mod = (int16_t)(data & 0xfffe); break;
         case BPL_MOD2: bpl2Mod = (int16_t)(data & 0xfffe); break;
 
+        case PTR_AUD_0_H: setAudPtH<0>(data); break;
+        case PTR_AUD_0_L: setAudPtL<0>(data); break;
+        case PTR_AUD_1_H: setAudPtH<1>(data); break;
+        case PTR_AUD_1_L: setAudPtL<1>(data); break;
+        case PTR_AUD_2_H: setAudPtH<2>(data); break;
+        case PTR_AUD_2_L: setAudPtL<2>(data); break;
+        case PTR_AUD_3_H: setAudPtH<3>(data); break;
+        case PTR_AUD_3_L: setAudPtL<3>(data); break;
+
         case AUD_LEN0: paula.audxLen<0>(data); break;
         case AUD_LEN1: paula.audxLen<1>(data); break;
         case AUD_LEN2: paula.audxLen<2>(data); break;

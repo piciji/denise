@@ -343,8 +343,12 @@ auto Agnus::writeCustom(uint16_t adr, uint16_t value, uint8_t triggeredBy) -> vo
             addOneCycleEvent(VHPOSW, value,  3);
             break;
 
-        case 0xa0: setAudPtH<0>(value); break;
-        case 0xa2: setAudPtL<0>(value); break;
+        case 0xa0:
+            addOneCycleEvent(PTR_AUD_0_H, value, 1);
+            break;
+        case 0xa2:
+            addOneCycleEvent(PTR_AUD_0_L, value, 1);
+            break;
         case 0xa4:
             paula.audxLen<0>(value);
             //addOneCycleEvent(AUD_LEN0, value);
@@ -358,8 +362,12 @@ auto Agnus::writeCustom(uint16_t adr, uint16_t value, uint8_t triggeredBy) -> vo
             addOneCycleEvent(AUD_DAT0, value,1);
             break;
 
-        case 0xb0: setAudPtH<1>(value); break;
-        case 0xb2: setAudPtL<1>(value); break;
+        case 0xb0:
+            addOneCycleEvent(PTR_AUD_1_H, value, 1);
+            break;
+        case 0xb2:
+            addOneCycleEvent(PTR_AUD_1_L, value, 1);
+            break;
         case 0xb4:
             paula.audxLen<1>(value);
             //addOneCycleEvent(AUD_LEN1, value);
@@ -373,8 +381,12 @@ auto Agnus::writeCustom(uint16_t adr, uint16_t value, uint8_t triggeredBy) -> vo
             addOneCycleEvent(AUD_DAT1, value,1);
             break;
 
-        case 0xc0: setAudPtH<2>(value); break;
-        case 0xc2: setAudPtL<2>(value); break;
+        case 0xc0:
+            addOneCycleEvent(PTR_AUD_2_H, value, 1);
+            break;
+        case 0xc2:
+            addOneCycleEvent(PTR_AUD_2_L, value, 1);
+            break;
         case 0xc4:
             paula.audxLen<2>(value);
             //addOneCycleEvent(AUD_LEN2, value);
@@ -388,8 +400,12 @@ auto Agnus::writeCustom(uint16_t adr, uint16_t value, uint8_t triggeredBy) -> vo
             addOneCycleEvent(AUD_DAT2, value,1);
             break;
 
-        case 0xd0: setAudPtH<3>(value); break;
-        case 0xd2: setAudPtL<3>(value); break;
+        case 0xd0:
+            addOneCycleEvent(PTR_AUD_3_H, value, 1);
+            break;
+        case 0xd2:
+            addOneCycleEvent(PTR_AUD_3_L, value, 1);
+            break;
         case 0xd4:
             paula.audxLen<3>(value);
             //addOneCycleEvent(AUD_LEN3, value);

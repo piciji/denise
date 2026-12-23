@@ -338,6 +338,15 @@ template<uint8_t nr> auto Agnus::fetchSample(bool reset) -> void {
 
     cha.ptr &= dmaChipMemMask;
 
+    if constexpr (nr == 0)
+        inactivateOneCycleEvent<true>(PTR_AUD_0_H );
+    if constexpr (nr == 1)
+        inactivateOneCycleEvent<true>(PTR_AUD_1_H );
+    if constexpr (nr == 2)
+        inactivateOneCycleEvent<true>(PTR_AUD_2_H );
+    if constexpr (nr == 3)
+        inactivateOneCycleEvent<true>(PTR_AUD_3_H );
+
     addOneCycleEvent(AUD_DAT0 + nr, dataBus); // put on RGA BUS
 
     dmaClock = clock;
