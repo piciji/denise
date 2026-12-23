@@ -182,6 +182,8 @@ auto Denise::setDiwStop(uint16_t value) -> void {
 }
 
 auto Denise::setDiwHigh(uint16_t value) -> void {
+    if (model < ECS)
+        return;
     hStart &= 0xff;
     hStart |= ((value >> 5) & 1) << 8;
     hStop &= 0xff;
